@@ -16,13 +16,13 @@ M5Stack BalaC-Plus의 자력 기립과 2륜 밸런싱 제어를 실험하기 위
 - MPU 동적 가속도, 노이즈, 바이어스, 자이로 포화 및 자세 추정
 - 자력 기립, 가속·역제동·PID 전환, 좌우 독립 모터 제어
 - 질량, 무게중심, 본체 형상, 마찰계수 및 모터 특성 설정
-- JavaScript MLP 기반 PID 및 기립 파라미터 탐색, Web Worker 병렬 평가
+- JavaScript 경량 MLP (기본 9-32-16-2, 882개 파라미터) 기반 PID 및 기립 파라미터 탐색, Web Worker 병렬 평가
 - 기립 후 주행 안정화까지 평가, CSV 및 학습 체크포인트 저장
 
 ## 버전
 
-- `index.html`: 최신 v13 실행 파일
-- `versions/`: 보관된 이전 버전 및 v13 원본
+- `index.html`: 최신 v14 실행 파일
+- `versions/`: 보관된 이전 버전 및 v14 원본
 - `CHANGELOG.md`: 주요 변경 이력
 
 ## 참고 및 한계
