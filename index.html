@@ -1,18 +1,45 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BalaC-Plus | 200 Hz Balance Lab v19 · Drive & MLP Trainer</title>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BalaC-Plus | 200 Hz Balance Lab v22 · Drive & MLP Trainer</title>
 <style>
 :root{color-scheme:dark;--bg:#0a101a;--panel:#121c2a;--panel2:#172332;--line:#273749;--text:#e9f0f8;--muted:#9aaec3;--cyan:#49d5db;--orange:#ff9f4b;--violet:#b1a0ff;--green:#75db98;--red:#ff7585;font-family:system-ui,-apple-system,'Malgun Gothic',sans-serif}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-size:13px}button,input,select{font:inherit;color:inherit}header{display:flex;align-items:center;justify-content:space-between;padding:17px 24px;border-bottom:1px solid var(--line);gap:12px;flex-wrap:wrap}h1{font-size:22px;margin:0;letter-spacing:-.5px}small,.sub{color:var(--muted);font-size:12px}header .sub{margin-top:5px}.badge{border:1px solid var(--line);border-radius:6px;padding:7px 11px;font-size:12px;color:var(--cyan);white-space:nowrap}.layout{display:grid;grid-template-columns:340px minmax(0,1fr);gap:14px;padding:14px;max-width:1800px;margin:auto}.panel{background:var(--panel);border:1px solid var(--line);border-radius:11px;overflow:hidden}.controls{align-self:start}.toolbar{display:flex;gap:7px;flex-wrap:wrap;padding:12px}.toolbar button{flex:1}.btn,button{background:#213246;border:1px solid #344a63;border-radius:6px;padding:8px 11px;cursor:pointer;font-weight:600;white-space:nowrap}button:hover{background:#30465d}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}button.primary{background:#1c7279;border-color:#329da4;color:#fff}button.danger{color:var(--red)}button:disabled{opacity:.45;cursor:not-allowed}details{border-top:1px solid var(--line)}summary{font-weight:700;cursor:pointer;padding:13px 13px;display:list-item}summary::marker{color:#7e9ab2}.fields{padding:0 12px 12px}.field{display:grid;grid-template-columns:minmax(100px,1fr) 75px;gap:5px 8px;align-items:center;padding:6px 0}.field label{font-size:12px;color:#c8d6e5}.field input[type=number]{width:100%;background:#0c1520;border:1px solid #34445a;border-radius:5px;padding:5px;text-align:right;font-variant-numeric:tabular-nums}.field input[type=range]{grid-column:1/-1;width:100%;height:4px;margin:4px 0 5px;accent-color:var(--cyan)}.field select{grid-column:1/-1;width:100%;border:1px solid var(--line);background:#0c1520;border-radius:5px;padding:7px}.field .unit{color:var(--muted);font-size:11px}.check{display:flex;gap:7px;align-items:center;margin:7px 0;color:#d3deea;font-size:12px}.check input{accent-color:var(--cyan)}.note{font-size:11px;line-height:1.65;color:var(--muted);margin:6px 0 3px}.presetrow{display:flex;gap:5px;flex-wrap:wrap;margin:5px 0 10px}.presetrow button{font-size:11px;padding:5px 8px}.main{display:flex;flex-direction:column;gap:13px;min-width:0}.stage{position:relative;height:clamp(360px,46vh,560px);background:#0b1420;overflow:hidden}.stage canvas{display:block;width:100%;height:100%}.stage .over{position:absolute;top:13px;left:14px;pointer-events:none;z-index:1}.stage .over strong{display:block;font-size:18px;margin-top:5px}.status{color:var(--green);font-size:12px;font-weight:700}.stage .help{position:absolute;bottom:12px;left:14px;color:#abc0d1;background:#101d2ddd;padding:6px 8px;border-radius:5px;pointer-events:none;font-size:11px}.stage .mode{position:absolute;right:12px;top:12px;color:#91adc6;font-size:11px;background:#101d2ddd;padding:6px 8px;border-radius:5px}.legend{display:flex;gap:13px;flex-wrap:wrap;color:var(--muted);font-size:11px;align-items:center}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px}.stagebar{padding:9px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;border-top:1px solid var(--line)}.stagebar button{font-size:11px;padding:6px 9px}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}.stat{padding:12px 13px;min-height:78px}.stat .v{font-size:23px;font-weight:650;letter-spacing:-.5px;font-variant-numeric:tabular-nums;margin:5px 0 3px;white-space:nowrap}.stat .u{font-size:12px;color:var(--muted);font-weight:400}.stat .label{font-size:11px;color:var(--muted)}.graphgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.graph{padding:12px;min-width:0}.graph h3{font-size:13px;margin:0 0 7px}.graph canvas{width:100%;height:172px;display:block}.graph .legend{margin-top:5px;gap:8px}.bar{height:8px;background:#0b1420;border-radius:4px;position:relative;overflow:hidden}.bar i{display:block;height:100%;background:var(--cyan);position:absolute;left:50%;width:0}.metergrid{display:grid;grid-template-columns:1fr 1fr;gap:10px 20px;padding:12px}.metergrid .line{display:flex;justify-content:space-between;margin-bottom:5px;font-size:12px;color:var(--muted)}.metergrid strong{color:var(--text);font-variant-numeric:tabular-nums}.modelinfo{padding:13px;line-height:1.7;color:#adbed0;font-size:12px}.modelinfo h3{margin:0 0 5px;color:var(--text);font-size:14px}.modelinfo a{color:var(--cyan)}.modelinfo code{color:#d5e6f5;font-size:12px}.modelinfo p{margin:7px 0}.modelinfo table{border-collapse:collapse;width:100%;font-size:11px}.modelinfo td{border-bottom:1px solid var(--line);padding:4px 6px}.modelinfo td:last-child{text-align:right}.footer{padding:12px 18px 24px;color:var(--muted);font-size:11px}.alert{display:none;padding:8px 12px;font-size:12px;color:#ffd5a4;background:#302316;border-top:1px solid #6c4c2c}.warn{color:var(--orange)}@media(max-width:1080px){.layout{grid-template-columns:300px minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:760px){header{padding:12px}.layout{display:flex;flex-direction:column;padding:9px}.main{order:-1}.graphgrid{grid-template-columns:1fr}.stage{height:360px}.controls{width:100%}.stat .v{font-size:20px}.metergrid{grid-template-columns:1fr}.stats{gap:7px}}
 .ml-panel{padding:16px;display:flex;flex-direction:column;gap:12px}.ml-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap}.ml-head h2{margin:0;font-size:18px}.ml-head p{margin:4px 0 0}.ml-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:9px}.ml-controls label{display:grid;gap:5px;color:var(--muted);font-size:11px}.ml-controls input,.ml-controls select,.ml-actions select{width:100%;padding:6px 8px;min-width:0;border:1px solid var(--line);border-radius:5px;background:#101a29;color:var(--text)}.ml-actions{display:flex;gap:7px;flex-wrap:wrap;align-items:center}.ml-actions select{width:auto}.ml-actions button{padding:7px 10px}.ml-status{display:grid;gap:5px;background:var(--panel2);border:1px solid var(--line);border-radius:7px;padding:9px}.ml-status small{color:var(--muted);overflow-wrap:anywhere}.ml-status progress{width:100%;height:8px;accent-color:var(--cyan)}.ml-stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(106px,1fr));gap:7px}.ml-stat>div{border:1px solid var(--line);border-radius:6px;padding:8px;display:grid;gap:5px}.ml-stat span{font-size:10px;color:var(--muted)}.ml-stat strong{font:600 17px system-ui;color:var(--cyan);overflow-wrap:anywhere}.ml-param-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:5px;margin:6px 0}.ml-param-results>div{background:var(--panel2);padding:6px;border-radius:4px;font-variant-numeric:tabular-nums}.ml-table{width:100%;border-collapse:collapse;font-size:11px}.ml-table td,.ml-table th{padding:5px;text-align:right;border-bottom:1px solid var(--line)}.ml-table th:first-child,.ml-table td:first-child{text-align:left}.ml-legend{display:flex;gap:12px;font-size:11px;color:var(--muted)}#mlChart{width:100%;height:145px;display:block}#mlResults{overflow-x:auto}@media(max-width:600px){.ml-stat{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* 주행/대시보드와 학습을 독립적인 탭으로 표시한다. */
 .tabbar{display:flex;gap:6px;padding:6px;position:sticky;top:0;z-index:5;background:var(--panel);border:1px solid var(--line);border-radius:9px}.tabbar button{flex:1;min-width:0;padding:10px 8px}.tabbar button[aria-selected="true"]{background:#1c7279;border-color:#329da4;color:white}.tabpane{display:flex;flex-direction:column;gap:12px;min-width:0}.tabpane[hidden]{display:none}.stage{height:clamp(400px,55vh,680px)}.drive-help{position:absolute;right:12px;bottom:12px;z-index:3;max-width:calc(100% - 24px);padding:8px 12px;background:#111d2bea;border:1px solid #405c73;border-radius:8px;pointer-events:none;color:#d5e6f4;font-size:12px;line-height:1.6}.drive-help span{display:block}.drive-help b{color:var(--cyan);font-weight:600}.drive-info{font-variant-numeric:tabular-nums;color:var(--cyan);margin-top:2px}@media(max-width:760px){.stage{height:420px}.drive-help{right:6px;bottom:6px;padding:5px 8px;font-size:11px}.stage .help{left:6px;bottom:6px;max-width:calc(100% - 245px);font-size:10px}.tabbar{position:static}} @media(max-width:520px){.stage .help{bottom:65px;max-width:calc(100% - 12px)}}
+
+/* Desktop: fixed launcher + independently scrolling settings and workspace. */
+@media (min-width:761px){
+  body{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+  body>header{flex:none}
+  .layout{flex:1 1 0;min-height:0;width:100%;grid-template-rows:minmax(0,1fr);align-items:stretch}
+  .controls{height:100%;min-height:0;align-self:stretch;display:flex;flex-direction:column}
+  .controls>.toolbar{flex:0 0 auto;border-bottom:1px solid var(--line);background:var(--panel)}
+  .settings-scroll{flex:1 1 0;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior-y:contain;scrollbar-width:none;-ms-overflow-style:none;padding-top:8px}
+  .settings-scroll::-webkit-scrollbar{display:none;width:0;height:0}
+  .main{min-height:0;height:100%;overflow-y:auto;overflow-x:hidden;overscroll-behavior-y:contain}
+  .main>.tabbar,.main>.tabpane,.main>.footer{flex:0 0 auto}
+  .main>.footer{padding:5px 4px 12px}
+}
+/* Mobile: keep the existing stacked layout and natural page scroll. */
+
+/* v21: configurable learning score allocation */
+.ml-score-box{border:1px solid var(--line);border-radius:8px;background:#101a29;padding:0 10px;min-width:0}
+.ml-score-box summary{padding:12px 2px;font-size:13px;color:var(--cyan)}
+.ml-score-box fieldset{border:0;padding:0;margin:0 0 12px;min-width:0}
+.ml-score-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:8px;margin:8px 0}
+.ml-score-grid label{font-size:12px;display:grid;gap:5px;color:var(--text)}
+.ml-score-grid input,.ml-score-grid select{width:100%;min-width:0;padding:6px 8px;background:#0b1420;color:var(--text);border:1px solid var(--line);border-radius:5px}
+.ml-score-grid small{font-size:11px;color:var(--muted)}
+.ml-score-box .ml-actions{margin-top:10px}
+.ml-score-box .note{font-size:12px}
+.ml-score-sub{font-size:12px;font-weight:650;color:var(--text);margin:12px 0 4px}
 </style></head><body>
-<header><div><h1>BalaC-Plus <span style="color:var(--cyan)">Balance Lab</span></h1><div class="sub">주행·균형 제어 v19 · MPU6886 · 200Hz PID</div></div><div class="badge">IMU / PID 200 Hz &nbsp;·&nbsp; Physics 1 kHz</div></header>
-<div class="layout"><aside class="panel controls"><div class="toolbar"><button id="run" class="primary">▶ 시작</button><button id="step">+5 ms</button><button id="reset">초기화</button></div><div class="fields"><div class="field"><label for="rate">시뮬레이션 시간 배율</label><select id="rate"><option value="0.1">0.1× 슬로모션</option><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1× 실시간</option><option value="2">2×</option><option value="4">4×</option></select></div><label class="check"><input type="checkbox" id="enable" checked> PID 제어 활성화 (OFF: 중립 제동)</label><label class="check"><input type="checkbox" data-bool="stopOnFall"> 본체 지면 접촉 시 자동 정지</label><p class="note">기본 OFF: 전도 후에도 물리·MPU 계산이 지속됩니다. PID 각도 중단은 사용하지 않습니다.</p></div>
+<header><div><h1>BalaC-Plus <span style="color:var(--cyan)">Balance Lab</span></h1><div class="sub">주행·균형 제어 v22 · MPU6886 · 200Hz PID</div></div><div class="badge">IMU / PID 200 Hz &nbsp;·&nbsp; Physics 1 kHz</div></header>
+<div class="layout"><aside class="panel controls"><div class="toolbar"><button id="run" class="primary">▶ 시작</button><button id="step">+5 ms</button><button id="reset">초기화</button></div><div class="settings-scroll" role="region" aria-label="설정 항목"><div class="fields"><div class="field"><label for="rate">시뮬레이션 시간 배율</label><select id="rate"><option value="0.1">0.1× 슬로모션</option><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1× 실시간</option><option value="2">2×</option><option value="4">4×</option></select></div><label class="check"><input type="checkbox" id="enable" checked> PID 제어 활성화 (OFF: 중립 제동)</label><label class="check"><input type="checkbox" data-bool="stopOnFall"> 본체 지면 접촉 시 자동 정지</label><p class="note">기본 OFF: 전도 후에도 물리·MPU 계산이 지속됩니다. PID 각도 중단은 사용하지 않습니다.</p></div>
 <details open><summary>01 &nbsp; PID 자세 제어</summary><div class="fields" id="pidFields"><div class="presetrow"><button data-preset="stable">기립 기본 PID</button><button data-preset="weak">낮은 이득</button><button data-preset="osc">진동 실험</button><button data-preset="pd">PD만 사용</button></div><div id="pidInputs"></div><p class="note">오차 = 추정 피치 − 목표 피치. 이득 단위는 정규화된 모터 명령 / rad 기준입니다. 실제 제품 펌웨어의 PID 숫자와 직접 호환되지 않습니다. 기본 목표 피치는 숫자 입력 시 상한이 없고 슬라이더는 빠른 미세 조정용입니다.</p><label class="check"><input type="checkbox" data-bool="outer"> 시뮬레이션 위치·속도 보정 추가</label><div id="outerInputs"></div><p class="note">기본 OFF. 실제 제품에 휠 엔코더가 있다고 가정하지 않습니다. 보정 활성화 시 시뮬레이터의 위치·속도를 이용하는 비교 실험입니다.</p></div></details>
 <details open><summary>주행 속도 · 목표 피치 제어</summary><div class="fields" id="driveSettings"></div><div class="fields"><p class="note">속도 오차 PI 및 가속 피드포워드로 기본 목표 피치에 보정값을 더합니다. 최대 속도와 목표 피치 보정에는 별도 상한을 두지 않습니다. 모터 토크·회전수 및 바닥 마찰은 물리 한계로 유지됩니다. PID 각도 중단은 없습니다. 주행 파라미터는 기립·MLP 평가와 분리됩니다.</p><button type="button" id="driveDefaults" style="width:100%">주행 설정 기본값 복원</button></div></details>
 <details open><summary>02 &nbsp; 초기 상태 및 외란</summary><div class="fields"><div class="field"><label for="startMode">초기 상태</label><select id="startMode"><option value="front">전방으로 누움 (자동 각도)</option><option value="back">후방으로 누움 (자동 각도)</option><option value="upright">직립 (0°)</option><option value="custom">사용자 지정 초기 조건</option></select></div><div class="note" id="naturalPose">자연 지지 자세 계산 중</div><div id="customInputs"></div><div id="initialInputs"></div><div class="presetrow"><button id="pushL">← 뒤로 밀기</button><button id="pushR">앞으로 밀기 →</button></div><p class="note">누운 자세는 본체/바퀴 접촉 형상과 중력 위치 에너지의 국소 최솟값에서 자동 결정합니다. 임의의 초기 피치·속도 지정은 사용자 지정 모드에서만 사용합니다.</p></div></details>
 <details open><summary>03 &nbsp; 자력 기립 제어</summary><div class="fields">
 <label class="check"><input type="checkbox" data-bool="selfRight"> 자력 기립 자동 제어</label>
-<div class="presetrow"><button id="startRecovery">현재 자세에서 기립</button><button id="resetRecovery">기립 중단</button></div><button id="demoRecovery" style="width:100%;color:var(--green)">기존 고출력 기립 예시 (v6)</button><p class="note">초기값은 사용자 지정 조건(대리석 μs 0.65 / μk 0.40, 40mm 가상 지지대, 1000RPM, 4.5V)을 사용합니다. 낮은 마찰 조건에서 기립 성공을 보장하지 않습니다. 기존 높은 마찰 조건은 바닥 프리셋 및 고출력 예시에서 비교할 수 있습니다.</p>
+<div class="presetrow"><button id="startRecovery">현재 자세에서 기립</button><button id="resetRecovery">기립 중단</button></div><button id="demoRecovery" style="width:100%;color:var(--green)">기존 고출력 기립 예시 (v6)</button><p class="note">초기값은 사용자 지정 조건(대리석 μs 0.65 / μk 0.40, 15mm 가상 지지대, 1000RPM, 4.5V)을 사용합니다. 낮은 마찰 조건에서 기립 성공을 보장하지 않습니다. 기존 높은 마찰 조건은 바닥 프리셋 및 고출력 예시에서 비교할 수 있습니다.</p>
 <div class="field"><label for="driveDir">가속 방향 (누운 방향 기준)</label><select id="driveDir"><option value="alternate">반대 방향 우선 · 재시도 시 반전</option><option value="opposite">반대 방향</option><option value="toward">누운 방향</option></select></div>
 <div class="field"><label for="brakeMode">급정거 방법</label><select id="brakeMode"><option value="reverse">반대 모터 명령 (역토크)</option><option value="neutral">명령 0 (중립 제동)</option></select></div>
 <div id="recoveryInputs"></div><p class="note">기립 상태머신의 허용각을 넘으면 기립 시도를 중지합니다. 일반 PID에는 별도 각도 중단 조건이 없습니다. 설정된 각도·각속도에 도달하면 PID로 전환합니다. 전도 자동 정지 옵션은 기립 실험 중에는 OFF로 사용하세요.</p>
@@ -22,7 +49,7 @@
 <details><summary>04 &nbsp; MPU6886 센서 모델</summary><div class="fields"><div class="field"><label for="estimator">자세 추정 방식</label><select id="estimator"><option value="fusion">적응형 상보 필터 (기본)</option><option value="accel">가속도계만</option><option value="gyro">자이로 적분만</option><option value="ideal">실제 자세 (이상적 비교)</option></select></div><label class="check"><input type="checkbox" data-bool="noise"> 노이즈 / 바이어스 반영</label><label class="check"><input type="checkbox" data-bool="dynamic"> 이동·회전으로 인한 동적 가속도 반영</label><label class="check"><input type="checkbox" data-bool="adaptive"> 가속도 보정 신뢰도 자동 조절</label><div class="field"><label for="gyroRange">자이로 측정 범위 (°/s)</label><select id="gyroRange"><option value="250">±250</option><option value="500">±500</option><option value="1000">±1000</option><option value="2000">±2000</option></select></div><div id="imuInputs"></div><p class="note">±2g, 자이로 측정 범위 선택, 16-bit 양자화. 자이로 포화 후 MPU 정지 조건에서 자세 재추정을 수행합니다. 센서 축은 시뮬레이션의 전후·상하 축에 맞춰 정의했습니다.</p></div></details>
 <details><summary>05 &nbsp; 로봇 물리 파라미터</summary><div class="fields"><div class="field"><label for="floorPreset">바닥 프리셋</label><select id="floorPreset"><option value="marble">대리석 (건조)</option><option value="vinyl">PVC 장판 (건조)</option><option value="legacy">고마찰 비교 (v10)</option><option value="custom">사용자 지정</option></select></div><p class="note" id="floorNote">고무 바퀴의 건조한 실내 바닥에 대한 가정값입니다. 정지마찰은 구름 접지 한계, 운동마찰은 미끄러짐, 구름저항은 별도 계수입니다.</p><div class="field"><label for="designMass">검증된 전체 질량</label><select id="designMass"><option value="120" selected>120g (원래 제품 중량 유지)</option><option value="110">110g (경량화 비교)</option></select></div><div class="field"><label for="designFloor">질량·무게중심 검증 예시의 바닥</label><select id="designFloor"><option value="marble-0.400">대리석 · μk 0.40</option><option value="marble-0.475">대리석 · μk 0.475</option><option value="marble-0.550">대리석 · μk 0.55</option><option value="vinyl-0.500">PVC 장판 · μk 0.50</option><option value="vinyl-0.625">PVC 장판 · μk 0.625</option><option value="vinyl-0.750">PVC 장판 · μk 0.75</option></select></div><button id="applyDesign" style="width:100%;color:var(--green)">축 위 무게중심 12mm 검증 후보 적용 (PID 포함)</button><p class="note" id="designNote">이 버튼은 v12 검증 당시의 모터·기립 조건을 별도로 복원합니다. 각 질량에서 동일한 제어값으로 전·후방, 3개 신규 MPU 노이즈 시드, 6가지 바닥 조건을 20초씩 검증하여 각각 36/36 성공. 가상 지지대 40mm, 840RPM, 4.4V와 본체 형상 56mm 고정. 실물 측정값이 아닌 시뮬레이터 설계 후보입니다.</p><div id="physInputs"></div><p class="note">전체 질량에는 바퀴가 포함됩니다. 전체 무게중심 높이는 바퀴 축 기준입니다. 본체 형상과 MPU 위치는 별도 설정이며 무게중심 변경에 따라 이동하지 않습니다. 질량 분포 재설계 시 관성 반경도 실제 값에 맞추세요. 본체 무게중심은 바퀴 질량을 분리하여 역산합니다. 질량·관성·마찰 계수는 변경 가능한 모델값입니다. 보조 지지대 돌출은 기립 각도를 바꾸기 위한 가상 형상 실험입니다. 기본 실내 조건 및 검증 예시는 40mm를 사용하며 원래 제품 형상 비교는 0mm입니다. 지지대 질량은 무시합니다.</p></div></details>
 <details open><summary>좌우 모터 독립 제어</summary><div class="fields"><label><input type="checkbox" data-bool="manualMotors"> 수동 독립 출력 (PID/기립 명령 대신 사용)</label><div id="dualInputs"></div><p class="note">자동 모드: PID/기립 공통 명령 × 좌우 이득 ± 조향. 수동 모드: 좌우 명령 직접 입력. 양수는 전진. 제어 활성화 및 모터 출력 범위를 적용합니다.</p><button id="motorZero">좌우 수동 출력 0</button><p id="dualReadout"></p></div></details><details><summary>06 &nbsp; 모터 및 전원</summary><div class="fields"><div id="motorInputs"></div><p class="note">명령 지연은 0.1ms 단위로 설정할 수 있습니다. 물리 스텝 1ms 내부의 명령 변화 시점에 맞춰 모터 응답을 계산합니다. PID 주기는 5ms 고정입니다.</p><p class="note">0.12s/60° @4.8V는 공식 제품 사양. 토크 1.6kgf·cm는 M5Stack 별도 9g 서보 키트 참조값이며, 실제 BalaC 모터 정격은 미확인입니다. 3.7V 유효 공급·토크 보정 85%는 모델 가정입니다.</p></div></details>
-<details><summary>07 &nbsp; 기록 및 실험</summary><div class="fields"><div class="presetrow"><button id="csv">CSV 저장 (200Hz)</button><button id="clearLog">기록 지우기</button><button id="test">제품 참조 60초 시험</button><button id="allDefaults">사용자 초기값 복원</button><button id="stockDefaults">제품 참조값 복원</button></div><p id="testResult" class="note">최대 120,000 샘플(10분)을 순환 저장합니다.</p><p class="note">단축키: Space 기립 시작, R 초기화, 방향키·WASD 주행. 외란은 밀기 버튼으로 적용합니다. 그래프는 최근 8초.</p></div></details></aside>
+<details><summary>07 &nbsp; 기록 및 실험</summary><div class="fields"><div class="presetrow"><button id="csv">CSV 저장 (200Hz)</button><button id="clearLog">기록 지우기</button><button id="test">제품 참조 60초 시험</button><button id="allDefaults">사용자 초기값 복원</button><button id="stockDefaults">제품 참조값 복원</button></div><p id="testResult" class="note">최대 120,000 샘플(10분)을 순환 저장합니다.</p><p class="note">단축키: Space 기립 시작, R 초기화, 방향키·WASD 주행. 외란은 밀기 버튼으로 적용합니다. 그래프는 최근 8초.</p></div></details></div></aside>
 <main class="main"><div class="tabbar" role="tablist" aria-label="시뮬레이터 화면"><button id="simTab" type="button" role="tab" aria-controls="simPane" aria-selected="true">3D 주행 · 대시보드</button><button id="trainTab" type="button" role="tab" aria-controls="trainPane" aria-selected="false" tabindex="-1">신경망 학습</button></div><div class="tabpane" id="simPane" role="tabpanel" aria-labelledby="simTab"><section class="panel"><div class="stage" id="stage"><div class="over"><span id="status" class="status">대기 중</span><strong id="clock">0.000 s</strong><small id="ticks">MPU 0 · 물리 0</small></div><div class="mode" id="renderMode">three.js 로드 중</div><div class="help" id="cameraHelp">드래그 회전 · 휠 확대 · 우클릭 이동</div><div class="drive-help" id="driveHelp" aria-label="키보드 주행 안내"><span><b>↑ / ↓</b> 전진·후진　<b>← / →</b> 좌·우회전</span><span><b>Space</b> 기립 · 방향키 해제 시 감속·정지</span></div></div><div class="alert" id="renderAlert"></div><div class="stagebar"><div class="legend"><span><i class="dot" style="background:#ff9f4b"></i>무게중심</span><span><i class="dot" style="background:#49d5db"></i>중력</span><span><i class="dot" style="background:#75db98"></i>접지력</span><span><i class="dot" style="background:#ff7585"></i>외란</span></div><div style="display:flex;gap:7px;align-items:center;flex-wrap:wrap"><label class="check"><input id="follow" type="checkbox" checked> 추적</label><span class="note">랜덤 색상 기준물 · 충돌 미포함</span><label class="check"><input id="forces" type="checkbox" checked> 힘 표시</label><button id="sideView">측면</button><button id="resetView">3D 시점</button></div></div></section>
 
 
@@ -47,6 +74,24 @@
  <label>안정화 속도 기준 (cm/s)<input id="mlSpeed" type="number" value="5" min=".1" max="50" step=".1"></label>
  <label>저속 연속 유지 시간 (초)<input id="mlHold" type="number" value="2" min=".2" max="10" step=".1"></label>
  </div>
+
+<details class="ml-score-box" id="mlScoring" open>
+ <summary>스코어링 배분 설정</summary>
+ <fieldset id="mlScoringFields">
+ <div class="ml-score-sub">안정화 성공 시 성능 평가 · 총 감점 40점</div>
+ <p class="note">아래 숫자는 상대 가중치입니다. 합계를 40점으로 자동 정규화합니다. 0은 해당 항목을 감점하지 않음을 의미합니다. 기립·안정화 성공 판정은 그대로 유지됩니다.</p>
+ <div class="ml-score-grid" id="mlPenaltyFields"></div>
+ <div class="ml-score-sub">후보 평가 및 선택</div>
+ <div class="ml-score-grid">
+ <label>최저 시험 점수 비중 (%)<input id="mlWorstWeight" type="number" min="0" max="100" step="1" value="50"><small id="mlMeanWeight">평균 점수 50%</small></label>
+ <label>성공률 비중 (%)<input id="mlSuccessWeight" type="number" min="0" max="100" step="1" value="65"><small id="mlPerformanceWeight">종합 점수 35%</small></label>
+ <label>최상위 후보 선택 방식<select id="mlRankMethod"><option value="robust">강건성 우선 (기존)</option><option value="weighted">성공률 + 종합 점수 가중합</option></select><small id="mlRankHint"></small></label>
+ </div>
+ <p class="note" id="mlScoreAllocation"></p>
+ <div class="ml-actions"><button id="mlScoreDefaults" type="button">기본 배분 복원</button><button id="mlScoreApply" type="button" disabled>배분 적용 · 기존 기록 재채점</button></div>
+ <p class="note" id="mlScoreState" aria-live="polite"></p>
+ </fieldset>
+</details>
  <p id="mlFloorHint" class="note"></p><p id="mlArchitecture" class="note"></p><p class="note">v14: 은닉층 32·16개 뉴런으로 경량화. v12/v13 체크포인트의 평가 기록은 유지하고 기존 가중치 대신 새 MLP를 기록으로 재학습합니다. v11 이전 물리 모델은 호환되지 않습니다.</p>
  <div class="ml-actions"><button id="mlProbe">현재 제어값 마찰 비교 (학습 없음)</button><button id="mlNew" class="primary">새 학습 시작</button><button id="mlContinue" disabled>이어 학습</button><button id="mlStop" disabled>중단</button><button id="mlValidate" disabled>독립 검증</button></div>
  <div class="ml-status"><div id="mlStatus" role="status" aria-live="polite">학습 대기 중</div><progress id="mlProgress" max="1" value="0"></progress><small id="mlFixed"></small><small id="mlWork"></small></div>
@@ -55,8 +100,8 @@
  <canvas id="mlChart" aria-label="후보별 학습 및 최고 점수 그래프"></canvas>
  <div id="mlProbeResults" style="overflow-x:auto"></div><div id="mlResults"></div>
  <div class="ml-actions"><select id="mlReplay" aria-label="재현 누움 방향"><option value="front">전방 재현</option><option value="back">후방 재현</option></select><select id="mlReplayFloor" aria-label="재현 바닥" disabled><option value="">학습 후 바닥 선택</option></select><button id="mlApply" disabled>최상위 후보 적용 및 초기화</button><button id="mlExport" disabled>모델/학습 체크포인트 JSON</button><button id="mlImport">체크포인트 불러오기</button><button id="mlCSV" disabled>시험 결과 CSV</button><input type="file" id="mlFile" accept=".json,application/json" hidden></div>
- <details><summary>학습 및 스코어링 기준</summary><div class="note" style="padding:10px 0">고무 바퀴·건조 바닥 가정: 대리석 μs=0.65, μk=0.40~0.55, Crr=0.008 / PVC 장판 μs=0.85, μk=0.50~0.75, Crr=0.015. 마찰 수치는 실측값이 아닌 실험 설계값이며, 참고: <a href="https://arpnjournals.com/jeas/research_papers/rp_2012/jeas_0112_629.pdf" target="_blank" rel="noopener">고무 시편과 실내 바닥 건조 미끄럼 실험</a>. 정지마찰 및 구름저항은 바닥별 고정, 운동마찰만 변화시킵니다. 다른 물리 값은 세션 시작값으로 고정하고 동일한 제어 후보를 모든 조건에서 시험합니다. 독립 검증에는 범위 중간값과 방향별 3개 신규 노이즈 시드를 추가합니다. 성공률과 점수는 각 마찰 조건에서 평가하고 최악 조건 성공률→전체 성공률→기립 유지율→점수 순으로 후보를 선택합니다. 후보 점수 = 50% 평균 + 50% 최저값. 기립 및 안정화 판정은 v10과 동일(5초 내 기립 및 시험 종료까지의 마지막 연속 저속 유지). 안정화 성공 60~100점: 기립시간 4, 안정화시간 10, 마지막 속도 RMS 6, 자세 5, 기립 후 이동 4, 에너지 2, 요 1, 슬립 7, 출력포화 1점 감점. 슬립은 양쪽 바퀴 중 큰 상대 미끄럼 속도를 적분한 거리와 기립 전·총 슬립 시간을 사용합니다. 각 바닥에서 기립이 불가능할 수 있으며 성공을 보장하지 않습니다. 물리 모델은 기존 쿨롱 마찰 근사, 바퀴 형상·재질·하중 실측은 미반영입니다. v12/v13의 스코어는 유지되며 v11 이전의 스코어는 호환되지 않습니다.</div></details>
-</section></div></main></div><div class="footer">BalaC-Plus Balance Lab v19 · Vanilla JavaScript / three.js · 교육·제어 검증용 모델</div>
+ <details><summary>학습 및 스코어링 기준</summary><div class="note" style="padding:10px 0">고무 바퀴·건조 바닥 가정: 대리석 μs=0.65, μk=0.40~0.55, Crr=0.008 / PVC 장판 μs=0.85, μk=0.50~0.75, Crr=0.015. 마찰 수치는 실측값이 아닌 실험 설계값이며, 참고: <a href="https://arpnjournals.com/jeas/research_papers/rp_2012/jeas_0112_629.pdf" target="_blank" rel="noopener">고무 시편과 실내 바닥 건조 미끄럼 실험</a>. 정지마찰 및 구름저항은 바닥별 고정, 운동마찰만 변화시킵니다. 다른 물리 값은 세션 시작값으로 고정하고 동일한 제어 후보를 모든 조건에서 시험합니다. 독립 검증에는 범위 중간값과 방향별 3개 신규 노이즈 시드를 추가합니다. 각 마찰 조건에서 성공률과 점수를 평가합니다. 위 스코어링 배분 설정에서 평균/최저 점수 비중, 성공률/점수 비중, 후보 선택 방식 및 성공 시 성능 감점 9개 항목을 조정할 수 있습니다. 기본 가중치는 기립 10, 안정화 10, 에너지 5이며 나머지는 기존 배분과 동일합니다. 기립 및 안정화 판정은 v10과 동일(5초 내 기립 및 시험 종료까지의 마지막 연속 저속 유지). 안정화 성공 60~100점, 기립 유지·안정화 미달 30~59점, 그 외 0~29점. 실패 단계의 세부 점수 배분은 고정됩니다. 슬립은 양쪽 바퀴 중 큰 상대 미끄럼 속도를 적분한 거리와 기립 전·총 슬립 시간을 사용합니다. 각 바닥에서 기립이 불가능할 수 있으며 성공을 보장하지 않습니다. 물리 모델은 기존 쿨롱 마찰 근사, 바퀴 형상·재질·하중 실측은 미반영입니다. v12/v13의 스코어는 유지되며 v11 이전의 스코어는 호환되지 않습니다.</div></details>
+</section></div><div class="footer">BalaC-Plus Balance Lab v22 · Vanilla JavaScript / three.js · 교육·제어 검증용 모델</div></main></div>
 <!--
   JavaScript 소스 지도 (위에서 아래로 로드):
   01 balaConfig     설정, 기본값, UI 범위, 학습 범위, 하이퍼파라미터
@@ -251,6 +296,7 @@ const MINIMUM_PARAMS={
 const VERIFIED_BASE={...STOCK_DEFAULTS,...MINIMUM_PARAMS,...floorValues(FLOOR_PRESETS.marble)};
 // ★ 현재 시작 화면과 사용자 초기값 복원 버튼에 적용할 값. 이 블록을 우선 수정.
 const USER_DEFAULTS={
+  skidMm:15, // 가상 기립 보조 지지대 돌출 [mm]
   drivePower:.18, // 가속 명령 [0,1]
   brakePower:.16, // 역제동 명령 [0,1]
   catchAngle:40, // PID 포착각 [deg]
@@ -388,6 +434,30 @@ const MLP_TRAIN = Object.freeze({
   scoreWeight: .35
 });
 const unit=v=>Math.max(0,Math.min(1,v));
+
+// 01-F. 스코어링 배분. 세션별 복사본을 Worker 및 체크포인트까지 전달한다.
+// 성공 시험의 원래 60~100점 구간을 보존하기 위해 감점 가중치 합을 40점으로 정규화한다.
+const SCORE_ITEMS=Object.freeze([
+ ['standTime','기립 시간',10],['settleTime','안정화 시간',10],['steadySpeed','마지막 속도 RMS',6],
+ ['pitch','자세 흔들림',5],['motion','기립 후 이동',4],['energy','소비 기계 에너지',5],
+ ['yaw','요 회전',1],['slip','바퀴 슬립',7],['saturation','출력 포화',1]
+]);
+const DEFAULT_SCORING=Object.freeze({penalties:Object.freeze(Object.fromEntries(SCORE_ITEMS.map(([k,,v])=>[k,v]))),worstWeight:50,successWeight:65,method:'robust'});
+// 구형(v4/v5) 체크포인트에는 가중치가 저장되지 않았으므로 기존 점수의 기준을 유지한다.
+const LEGACY_SCORING=Object.freeze({...DEFAULT_SCORING,penalties:Object.freeze({...DEFAULT_SCORING.penalties,standTime:4,energy:2})});
+function scoreConfiguration(raw=DEFAULT_SCORING){
+ const boundedWeight=(v)=>{if(typeof v!=='number'||!Number.isFinite(v)||v<0||v>100)throw Error('배분값은 0~100 사이의 숫자여야 합니다.');return v;};
+ const penalties=Object.fromEntries(SCORE_ITEMS.map(([k])=>[k,boundedWeight(raw.penalties?.[k])]));
+ if(Object.values(penalties).reduce((a,b)=>a+b,0)<=0)throw Error('성능 감점 가중치를 최소 한 개 이상 설정하세요.');
+ if(!['robust','weighted'].includes(raw.method))throw Error('잘못된 후보 선택 방식');
+ return {penalties,worstWeight:boundedWeight(raw.worstWeight),successWeight:boundedWeight(raw.successWeight),method:raw.method};
+}
+const scoringKey=s=>JSON.stringify(scoreConfiguration(s));
+function penaltyPoints(scoring=DEFAULT_SCORING){
+ const total=Object.values(scoring.penalties).reduce((a,b)=>a+b,0);
+ return Object.fromEntries(SCORE_ITEMS.map(([k])=>[k,40*scoring.penalties[k]/total]));
+}
+
 </script>
 <script id="balaEngine">
 'use strict';
@@ -825,7 +895,22 @@ class BalaStepSession{
 // ======================================================================
 // Full success requires a valid stand and terminal low-speed dwell.
 // The physical engine is unchanged; velocity is ground truth for evaluation, not a controller input.
-function trial(base,params,mode,seed,horizon=20,speedLimit=.05,settleHold=2){
+
+// 성공 시험만 재채점한다. 실패 단계별 점수 구간·성공 판정은 변경하지 않는다.
+function successfulScore(costs,scoring=DEFAULT_SCORING){
+ const points=penaltyPoints(scoring);let score=100;
+ for(const [k] of SCORE_ITEMS){
+   const cost=costs?.[k];if(typeof cost!=='number'||!Number.isFinite(cost)||cost<0||cost>1+1e-8)throw Error('기존 기록에 감점 측정값('+k+')이 없습니다. 새 학습이 필요합니다.');
+   score-=points[k]*unit(cost);
+ }
+ return score;
+}
+function rescoreCandidate(row,scoring){
+ const results=row.results.map(r=>({...r,score:r.success?successfulScore(r.costs,scoring):r.score}));
+ return {...row,...aggregate(results,scoring)};
+}
+
+function trial(base,params,mode,seed,horizon=20,speedLimit=.05,settleHold=2,scoring=DEFAULT_SCORING){
  const s=new BalaSim({...base,...params,startMode:mode,seed,selfRight:true,stopOnFall:false,retries:1,manualMotors:false,steer:0});
  const initial=Math.abs(s.th/DEG),deadline=5,nMax=Math.round(horizon/DT),holdTicks=Math.ceil(settleHold/DT-1e-9);
  let hold=0,bestHold=0,minPitch=initial,confirmed=null,postN=0,postSq=0,postMax=0,postContact=false,postLost=false,firstLoss=null;
@@ -869,15 +954,15 @@ function trial(base,params,mode,seed,horizon=20,speedLimit=.05,settleHold=2){
    steadySpeed:tailRms===null?1:unit(tailRms/speedLimit),pitch:unit((rms??5)/5),motion:unit(postTravel/10),
    energy:unit(energy/5),yaw:unit(maxYaw/20),slip:.45*unit(slipDistance/.5)+.30*unit(preStandSlipTime/.5)+.25*unit(slipTime/2),saturation:unit(satTime/2)};
  let score;
- if(success)score=100-4*costs.standTime-10*costs.settleTime-6*costs.steadySpeed-5*costs.pitch-4*costs.motion-2*costs.energy-1*costs.yaw-7*costs.slip-1*costs.saturation;
+ if(success)score=successfulScore(costs,scoring);
  else if(uprightSuccess)score=30+29*(.40*speedQuality(tailRms)+.23*unit(dwell/settleHold)+.18*unit(lowN/Math.max(postN,1))+.09*speedQuality(postSpeedMean)+.10*(1-costs.slip));
  else if(s.fallen)score=0;
  else score=29*(.55*unit(1-minPitch/Math.max(initial,1))+.25*unit(bestHold/.5)+.20*unit(standing?((firstLoss??s.t)-confirmed)/Math.max(horizon-confirmed,DT):0))*(1-.08*costs.slip);
  reason=success?'기립·속도 안정화 성공':s.fallen?s.reason:postLost?'기립 후 자세 이탈/재전도':uprightSuccess?'기립 유지 · 속도 안정화 미달':reason||'기립 미완료';
  return {mode,seed,success,standing,uprightSuccess,score,confirmed,settled,stableSince,firstSettled,initial,minPitch,rms,postMax,travel,postTravel,energy,maxYaw,finalSpeed:s.v,postSpeedMean,postSpeedRms,tailRms,tailMax:tailN?tailMax:null,dwell,peakDwell,lowSpeedFraction:postN?lowN/postN:0,speedLimit,settleHold,slipTime,slipDistance,preStandSlipTime,peakSlip,satTime,costs,steps:s.n,duration:s.t,gyroClips:s.gyroClipCount,reason};
 }
-// 후보 점수 = 평균 50% + 최저 시험 점수 50%; 성공률은 별도로 집계한다.
-function aggregate(results){
+// 후보 점수 = 평균과 최저 시험 점수의 사용자 배분; 성공률은 별도로 집계한다.
+function aggregate(results,scoring=DEFAULT_SCORING){
  const mean=results.reduce((s,r)=>s+r.score,0)/results.length;
  const worst=Math.min(...results.map(r=>r.score));
  const successRate=results.filter(r=>r.success).length/results.length;
@@ -885,15 +970,20 @@ function aggregate(results){
  const uprightRate=results.filter(r=>r.uprightSuccess).length/results.length;
  const groups=new Map();for(const r of results){const id=r.floorId||'fixed';const g=groups.get(id)||{n:0,ok:0};g.n++;g.ok+=Number(r.success);groups.set(id,g);}
  const worstFloorRate=Math.min(...Array.from(groups.values(),g=>g.ok/g.n));
- return {results,score:.5*mean+.5*worst,mean,worst,successRate,standingRate,uprightRate,worstFloorRate,steps:results.reduce((s,r)=>s+r.steps,0)};
+ return {results,score:(1-scoring.worstWeight/100)*mean+(scoring.worstWeight/100)*worst,mean,worst,successRate,standingRate,uprightRate,worstFloorRate,steps:results.reduce((s,r)=>s+r.steps,0)};
 }
 // 바닥 × 방향 × MPU 노이즈 시드를 모두 조합해 동일 후보를 평가한다.
-function evaluate(base,params,modes,seeds,horizon=20,speedLimit=.05,settleHold=2,floors=[safeFloor('fixed','현재 설정',base)]){
- return aggregate(floors.flatMap(f=>modes.flatMap(m=>seeds.map(seed=>({...trial(base,{...params,...floorValues(f)},m,seed,horizon,speedLimit,settleHold),floorId:f.id,floorLabel:f.label,muS:f.muS,muK:f.muK,crr:f.crr})))));
+function evaluate(base,params,modes,seeds,horizon=20,speedLimit=.05,settleHold=2,floors=[safeFloor('fixed','현재 설정',base)],scoring=DEFAULT_SCORING){
+ return aggregate(floors.flatMap(f=>modes.flatMap(m=>seeds.map(seed=>({...trial(base,{...params,...floorValues(f)},m,seed,horizon,speedLimit,settleHold,scoring),floorId:f.id,floorLabel:f.label,muS:f.muS,muK:f.muK,crr:f.crr})))));
 }
 
-// 후보 선정은 강건성 우선. 그래프의 순수 최고 점수와 다를 수 있다.
-const rank=(a,b)=>b.worstFloorRate-a.worstFloorRate||b.successRate-a.successRate||b.uprightRate-a.uprightRate||b.score-a.score;
+// 기본은 강건성 우선. 선택 시 성공률/종합점수 가중합에 실제 후보 순위를 연동한다.
+function candidateQuality(row,scoring=DEFAULT_SCORING){const w=scoring.successWeight/100;return w*row.successRate+(1-w)*row.score/100;}
+const rank=(a,b,scoring=DEFAULT_SCORING)=>{
+ const robust=()=>b.worstFloorRate-a.worstFloorRate||b.successRate-a.successRate||b.uprightRate-a.uprightRate||b.score-a.score;
+ return scoring.method==='weighted'?(candidateQuality(b,scoring)-candidateQuality(a,scoring)||robust()):robust();
+};
+const rankBy=scoring=>(a,b)=>rank(a,b,scoring);
 </script>
 <script id="balaLearnCore">
 'use strict';
@@ -952,8 +1042,8 @@ class MLP {
  static restore(d){if(!d||!Array.isArray(d.sizes)||![3,9,11].includes(d.sizes[0])||d.sizes.join(',')!==mlpSizes(d.sizes[0]).join(',')||!Number.isInteger(d.t)||d.t<0)throw Error('잘못된 MLP 구조');const net=new MLP(d.sizes[0]);net.t=d.t;net.layers.forEach((L,i)=>{for(const k of ['w','b','mw','vw','mb','vb']){const a=d.layers[i]?.[k];if(!Array.isArray(a)||a.length!==L[k].length||!a.every(Number.isFinite))throw Error('잘못된 가중치');L[k].set(a);}});return net;}
 }
 // 현재 설정, 좌표 탐색, 무작위 및 상위 후보 변이를 섞어 다음 후보를 추천한다.
-function propose(count,keys,base,data,net,rand,seen){
- const ranked=data.slice().sort(rank).slice(0,Math.min(12,data.length));const dim=keys.length,center=toVector(base,keys),candidates=[];
+function propose(count,keys,base,data,net,rand,seen,scoring=DEFAULT_SCORING){
+ const ranked=data.slice().sort(rankBy(scoring)).slice(0,Math.min(12,data.length));const dim=keys.length,center=toVector(base,keys),candidates=[];
  const mutation=(origin,scale)=>origin.map((v,i)=>rand()<.7?unit(v+(rand()+rand()-1)*scale):v);
  const random=()=>Array.from({length:dim},()=>rand());
  for(let j=0;j<count;j++){
@@ -972,7 +1062,7 @@ function propose(count,keys,base,data,net,rand,seen){
      else if(k%3===0){x=origin.slice();const i=Math.floor(rand()*dim);x[i]=unit(x[i]+(rand()+rand()-1)*(.04+rand()*.22));}
      else x=mutation(origin,.035+rand()*.26);
      x=canonical(x,keys);if(seen.has(vectorKey(x)))continue;
-     const [p,s]=net.predict(x),q=MLP_TRAIN.successWeight*p+MLP_TRAIN.scoreWeight*s;
+     const [p,s]=net.predict(x),q=(scoring.successWeight/100)*p+(1-scoring.successWeight/100)*s;
      if(q>quality){candidate=x;quality=q;}
    }
    for(let k=0;!candidate&&k<1000;k++){const x=canonical(random(),keys);if(!seen.has(vectorKey(x)))candidate=x;}
@@ -980,7 +1070,7 @@ function propose(count,keys,base,data,net,rand,seen){
  }
  return candidates;
 }
-if(typeof module!=='undefined')module.exports={...module.exports,FLOOR_PRESETS,floorMatrix,floorValues,PARAMS,keysFor,toVector,toParams,trial,evaluate,aggregate,MLP,propose,rngFor,rank,vectorKey,BalaStepSession};
+if(typeof module!=='undefined')module.exports={...module.exports,FLOOR_PRESETS,floorMatrix,floorValues,PARAMS,keysFor,toVector,toParams,trial,evaluate,aggregate,MLP,propose,rngFor,rank,rankBy,candidateQuality,successfulScore,rescoreCandidate,scoreConfiguration,DEFAULT_SCORING,SCORE_ITEMS,penaltyPoints,vectorKey,BalaStepSession};
 </script>
 <script id="balaSimUI">
 'use strict';
@@ -1080,9 +1170,9 @@ window.addEventListener('keydown',e=>{
 window.addEventListener('keyup',e=>{if(drivePressed.delete(e.code))syncDriveInputs();});
 window.addEventListener('blur',releaseDriveInputs);document.addEventListener('visibilitychange',()=>{if(document.hidden)releaseDriveInputs();});
 function updateDriveUI(){const m=sim.motion,ok=!driveLocked&&!searchRunning&&sim.motionAvailable();if(!ok&&drivePressed.size)releaseDriveInputs();$('driveInfo').textContent='목표 '+(m.refSpeed*100).toFixed(1)+' cm/s · 피치 '+(sim.target/DEG).toFixed(1)+'°';}
-function selectTab(name){if(name===activeTab)return;releaseDriveInputs();activeTab=name;for(const [key,id,body] of [['sim','simTab','simPane'],['train','trainTab','trainPane']]){const on=key===name;$(id).setAttribute('aria-selected',String(on));$(id).tabIndex=on?0:-1;$(body).hidden=!on;}dirty=true;requestAnimationFrame(()=>{if(name==='train')window.redrawTrainingChart?.();else{render3?.resize();drawPlots();}});}
+function selectTab(name){if(name===activeTab)return;releaseDriveInputs();activeTab=name;for(const [key,id,body] of [['sim','simTab','simPane'],['train','trainTab','trainPane']]){const on=key===name;$(id).setAttribute('aria-selected',String(on));$(id).tabIndex=on?0:-1;$(body).hidden=!on;}document.querySelector('.main').scrollTop=0;dirty=true;requestAnimationFrame(()=>{if(name==='train')window.redrawTrainingChart?.();else{render3?.resize();drawPlots();}});}
 // 학습/탐색 결과에 대한 적용 동작은 3D 화면을 맨 위부터 재현한다.
-function showSimulationTop(){selectTab('sim');requestAnimationFrame(()=>{$('simTab').focus({preventScroll:true});window.scrollTo(0,0);});}
+function showSimulationTop(){selectTab('sim');requestAnimationFrame(()=>{$('simTab').focus({preventScroll:true});document.querySelector('.main').scrollTop=0;window.scrollTo(0,0);});}
 $('simTab').onclick=()=>selectTab('sim');$('trainTab').onclick=()=>selectTab('train');
 for(const id of ['simTab','trainTab'])$(id).addEventListener('keydown',e=>{if(['Home','End'].includes(e.key)||(activeTab==='train'&&['ArrowLeft','ArrowRight'].includes(e.key))){e.preventDefault();const name=e.key==='Home'?'sim':e.key==='End'?'train':activeTab==='sim'?'train':'sim';selectTab(name);$(name==='sim'?'simTab':'trainTab').focus();}});
 
@@ -1146,7 +1236,7 @@ const q=id=>document.getElementById(id), txt=(id,s)=>q(id).textContent=s, now=()
 let session=null,active=false,cancelled=false,pool=null,started=0,lastLoss=null,runToken=0;
 // Worker에는 DOM 없는 동일 설정·물리·평가 코드만 전달한다(MLP 학습은 메인 스레드).
 const workerSources=['balaConfig','balaEngine','balaEvaluation'].map(id=>q(id).textContent);
-const workerCode=workerSources.join('\n')+'\nself.onmessage=e=>{const {id,base,params,modes,seeds,horizon,speedLimit,settleHold,floors}=e.data;try{self.postMessage({id,result:evaluate(base,params,modes,seeds,horizon,speedLimit,settleHold,floors)});}catch(error){self.postMessage({id,error:String(error.stack||error)});}};';
+const workerCode=workerSources.join('\n')+'\nself.onmessage=e=>{const {id,base,params,modes,seeds,horizon,speedLimit,settleHold,floors,scoring}=e.data;try{self.postMessage({id,result:evaluate(base,params,modes,seeds,horizon,speedLimit,settleHold,floors,scoring)});}catch(error){self.postMessage({id,error:String(error.stack||error)});}};';
 // 고정 크기 Worker 풀: 독립 후보를 병렬 실행하고 완료 순서대로 결과를 받는다.
 class Pool{
  constructor(n){
@@ -1165,19 +1255,65 @@ function floorHint(){
  const p=sim.p,lo=Number(q('mlMuLow').value),hi=Number(q('mlMuHigh').value),matrix=floorMatrix(mode,p,Number.isFinite(lo)?lo:.4,Number.isFinite(hi)?hi:.8);
  txt('mlFloorHint','학습 '+matrix.train.length+'개 마찰 조건 · 검증 '+matrix.validation.length+'개 조건. '+matrix.train.map(f=>f.label+' (μs '+f.muS+', Crr '+f.crr+')').join(' / ')+(custom?' · μk는 현재 μs 이하로 제한됩니다.':''));
 }
+
+// Scoring UI is a draft until a new session is started or existing data is explicitly re-scored.
+function makeScoreFields(){
+ for(const [k,label,v] of SCORE_ITEMS){
+  const el=document.createElement('label');el.textContent=label;
+  const n=document.createElement('input');n.type='number';n.id='mlPenalty_'+k;n.min=0;n.max=100;n.step=1;n.value=v;
+  const small=document.createElement('small');small.id='mlPoints_'+k;
+  el.append(n,small);q('mlPenaltyFields').append(el);
+ }
+}
+function formNumber(id){const v=q(id).value;return v.trim()===''?NaN:Number(v);}
+function readScoring(){return scoreConfiguration({penalties:Object.fromEntries(SCORE_ITEMS.map(([k])=>[k,formNumber('mlPenalty_'+k)])),worstWeight:formNumber('mlWorstWeight'),successWeight:formNumber('mlSuccessWeight'),method:q('mlRankMethod').value});}
+function writeScoring(s){s=scoreConfiguration(s);for(const [k] of SCORE_ITEMS)q('mlPenalty_'+k).value=s.penalties[k];q('mlWorstWeight').value=s.worstWeight;q('mlSuccessWeight').value=s.successWeight;q('mlRankMethod').value=s.method;}
+function scoreDraft(){
+ try{const scoring=readScoring();return {scoring,changed:!!session&&scoringKey(scoring)!==scoringKey(session.scoring)};}catch(e){return {error:e.message,changed:true};}
+}
+function scoreHint(){
+ const draft=scoreDraft(),s=draft.scoring;
+ if(s){
+  const points=penaltyPoints(s);for(const [k] of SCORE_ITEMS)txt('mlPoints_'+k,points[k].toFixed(2)+' / 40점');
+  txt('mlMeanWeight','평균 점수 '+(100-s.worstWeight)+'%');txt('mlPerformanceWeight','종합 점수 '+(100-s.successWeight)+'%');
+  txt('mlRankHint',s.method==='robust'?'최악 바닥 성공률 → 성공률 → 기립 유지율 → 점수':'성공률×비중 + 점수/100×나머지 비중');
+  txt('mlScoreAllocation','후보 점수 = 평균 '+(100-s.worstWeight)+'% + 최저 '+s.worstWeight+'% · MLP 추천 = 성공률 '+s.successWeight+'% + 종합 점수 '+(100-s.successWeight)+'%');
+ }else{
+  for(const [k] of SCORE_ITEMS)txt('mlPoints_'+k,'—');
+  txt('mlMeanWeight','—');txt('mlPerformanceWeight','—');txt('mlRankHint','—');txt('mlScoreAllocation','배분값을 확인하세요.');
+ }
+ const state=draft.error||(!session?'새 학습부터 적용합니다.':draft.changed?'미적용 변경사항이 있습니다. 기존 기록에 반영하려면 배분 적용을 누르세요.':session.validationStale?'재채점 완료. 기존 검증 결과는 참고용입니다. 새 순위로 독립 검증을 실행하세요.':'현재 학습 세션에 배분이 적용되어 있습니다.');
+ txt('mlScoreState',state);q('mlScoreState').style.color=draft.error||draft.changed?'var(--orange)':'var(--muted)';
+ return draft;
+}
+function applyScoring(){
+ if(active||!session)return;
+ try{
+  const scoring=readScoring();if(scoringKey(scoring)===scoringKey(session.scoring))return;
+  // 기존 물리 측정값으로 점수만 재계산하고 순위가 달라질 수 있으므로 독립 검증은 다시 실행한다.
+  const rows=session.rows.map(r=>rescoreCandidate(r,scoring)),validations=session.validations.map(r=>rescoreCandidate(r,scoring));
+  const net=new MLP(session.keys.length,session.seed);
+  const trainingLoss=rows.length?net.train(rows,rngFor(session.seed+rows.length*31337),MLP_TRAIN.legacyUpdates,MLP_TRAIN.batch):null;
+  Object.assign(session,{scoring,rows,validations,net,trainingLoss,validationStale:validations.length>0});
+  q('mlProbeResults').replaceChildren();
+  txt('mlStatus','기존 '+rows.length+'개 후보 재채점 및 MLP 갱신 완료 · 새 순위 독립 검증 권장');
+  stat();availability();
+ }catch(e){txt('mlStatus','배분 적용 실패: '+e.message);}
+}
+
 // 세션 시작 시 물리값, 바닥·방향·시드, 시험 시간 및 평가 기준을 고정한다.
 function getConfig(){
  const mode=q('mlMode').value,modes=q('mlDirection').value==='both'?['front','back']:[q('mlDirection').value];
  const seeds=bounded('mlSeeds',1,5),seed=bounded('mlSeed',1,900000),horizon=bounded('mlHorizon',8,60),speedLimit=boundedDecimal('mlSpeed',.1,50)/100,settleHold=boundedDecimal('mlHold',.2,Math.min(10,horizon-5));
  const floorMode=q('mlFloor').value,muLow=clamp(Number(q('mlMuLow').value)||.4,.03,1.5),muHigh=clamp(Number(q('mlMuHigh').value)||.8,.03,1.5),matrix=floorMatrix(floorMode,sim.p,muLow,muHigh);
  return {mode,modes,floorMode,muLow,muHigh,trainFloors:matrix.train,validationFloors:matrix.validation,seeds:Array.from({length:seeds},(_,i)=>seed+i*7919),validationSeeds:Array.from({length:3},(_,i)=>seed+100000+i*7919),horizon,seed,speedLimit,settleHold,
-  base:{...sim.p,selfRight:true,stopOnFall:false,retries:1,manualMotors:false,steer:0},keys:keysFor(mode)};
+  base:{...sim.p,selfRight:true,stopOnFall:false,retries:1,manualMotors:false,steer:0},keys:keysFor(mode),scoring:readScoring()};
 }
 function newSession(cfg){return {...cfg,net:new MLP(cfg.keys.length,cfg.seed),rows:[],validations:[],target:0,steps:0,elapsed:0,trainingLoss:null,seed:cfg.seed};}
 // 검증 결과가 있으면 검증 후보를 우선하고, 없으면 학습 기록에서 선정한다.
-function best(){if(!session)return null;const val=session.validations.slice().sort(rank)[0];return val||session.rows.slice().sort(rank)[0]||null;}
-function lock(on){active=on;driveLocked=on;if(on)releaseDriveInputs();dirty=true;for(const id of ['mlProbe','mlNew','mlContinue','mlImport','mlMode','mlFloor','mlMuLow','mlMuHigh','mlReplayFloor','mlDirection','mlSeeds','mlSeed','mlHorizon','mlSpeed','mlHold','mlWorkers','mlCount','mlBatch','mlValidate','mlApply','mlExport','mlCSV'])q(id).disabled=on;q('mlStop').disabled=!on;if(!on){availability();floorHint();}}
-function availability(){q('mlContinue').disabled=!session;q('mlValidate').disabled=!session?.rows.length;q('mlApply').disabled=!best();q('mlReplayFloor').disabled=!best();q('mlExport').disabled=!session;q('mlCSV').disabled=!session?.rows.length;q('mlStop').disabled=true;}
+function best(){if(!session)return null;const order=rankBy(session.scoring),val=session.validationStale?null:session.validations.slice().sort(order)[0];return val||session.rows.slice().sort(order)[0]||null;}
+function lock(on){active=on;driveLocked=on;if(on)releaseDriveInputs();dirty=true;for(const id of ['mlProbe','mlNew','mlContinue','mlImport','mlMode','mlFloor','mlMuLow','mlMuHigh','mlReplayFloor','mlDirection','mlSeeds','mlSeed','mlHorizon','mlSpeed','mlHold','mlWorkers','mlCount','mlBatch','mlValidate','mlApply','mlExport','mlCSV'])q(id).disabled=on;q('mlScoringFields').disabled=on;q('mlStop').disabled=!on;if(!on){availability();floorHint();}}
+function availability(){const d=scoreHint(),pending=d.changed||!!d.error;q('mlNew').disabled=!!d.error;q('mlProbe').disabled=!!d.error;q('mlScoreApply').disabled=!session||!!d.error||!d.changed;q('mlContinue').disabled=!session||pending;q('mlValidate').disabled=!session?.rows.length||pending;q('mlApply').disabled=!best()||pending;q('mlReplayFloor').disabled=!best()||pending;q('mlExport').disabled=!session;q('mlCSV').disabled=!session?.rows.length;q('mlStop').disabled=true;}
 function architectureHint(){
  const dim=keysFor(q('mlMode').value).length,selected=mlpSizes(dim),fmt=sizes=>sizes.join(' → ')+' · 학습 파라미터 '+mlpParamCount(sizes).toLocaleString()+'개';
  txt('mlArchitecture','MLP 구조: '+fmt(selected)+(session&&session.net.sizes[0]!==dim?' / 현재 세션: '+fmt(session.net.sizes):''));
@@ -1191,7 +1327,7 @@ function stat(){
  txt('mlFixed',s?'고정 환경: '+s.base.mass+'g · 무게중심 '+s.base.l+'mm · 본체 높이 '+s.base.bodyHeight+'mm · '+s.base.speed+'RPM · '+s.base.voltage+'V · '+s.base.torque+'kgf·cm · 돌출 '+s.base.skidMm+'mm · '+s.modes.join('/')+' · '+s.horizon+'초 · |v| ≤ '+f(s.speedLimit*100,1)+'cm/s × '+f(s.settleHold,1)+'초 · 후보당 '+(s.modes.length*s.seeds.length*s.trainFloors.length)+'회 ('+s.trainFloors.length+'개 바닥 조건)':'학습 시작 시 현재 시뮬레이터 물리 설정을 고정합니다.');
  const results=q('mlResults');results.replaceChildren();
  if(b){
-   const heading=document.createElement('div');heading.className='note';heading.textContent=b.validation?'독립 검증 최상위 후보':'학습 환경 최상위 후보 (독립 검증 전)';results.appendChild(heading);
+   const heading=document.createElement('div');heading.className='note';heading.textContent=(b.validation?'독립 검증 최상위 후보':'학습 환경 최상위 후보 (독립 검증 전)')+(s.scoring.method==='weighted'?' · 선택 점수 '+f(candidateQuality(b,s.scoring)*100,2):' · 강건성 우선');results.appendChild(heading);
    const params=document.createElement('div');params.className='ml-param-results';for(const k of s.keys){const el=document.createElement('div');let name={kp:'Kp',ki:'Ki',kd:'Kd',drivePower:'가속 출력',driveMs:'가속 ms',brakePower:'역제동 출력',brakeMs:'제동 ms',catchAngle:'전환각 °',catchRate:'전환 °/s',leftGain:'좌 이득',rightGain:'우 이득'}[k];el.textContent=name+'  '+b.params[k];params.appendChild(el);}results.appendChild(params);
    results.appendChild(resultTable(b.results));
    syncReplayFloors(b.results);
@@ -1219,8 +1355,8 @@ function draw(){
 // 학습 상위 3개 후보를 새로운 시드 및 마찰 중간값으로 독립 검증.
 async function validateTop(s,token){
  txt('mlStatus','독립 검증: 신규 3개 시드 및 마찰 중간값 포함');
- const candidates=s.rows.slice().sort(rank).slice(0,3);s.validations=[];
- await Promise.all(candidates.map(async r=>{const result=await pool.run({base:s.base,params:r.params,modes:s.modes,seeds:s.validationSeeds,horizon:s.horizon,speedLimit:s.speedLimit,settleHold:s.settleHold,floors:s.validationFloors});if(cancelled||token!==runToken)return;s.steps+=result.steps;s.validations.push({...result,x:r.x,params:r.params,validation:true});stat();}));
+ const candidates=s.rows.slice().sort(rankBy(s.scoring)).slice(0,3);s.validations=[];s.validationStale=false;
+ await Promise.all(candidates.map(async r=>{const result=await pool.run({base:s.base,params:r.params,modes:s.modes,seeds:s.validationSeeds,horizon:s.horizon,speedLimit:s.speedLimit,settleHold:s.settleHold,floors:s.validationFloors,scoring:s.scoring});if(cancelled||token!==runToken)return;s.steps+=result.steps;s.validations.push({...result,x:r.x,params:r.params,validation:true});stat();}));
 }
 // 후보 생성 → 병렬 물리 평가 → 라벨 수집 → MLP 갱신 → 독립 검증.
 async function train(continuation=false,validationOnly=false){
@@ -1228,16 +1364,16 @@ async function train(continuation=false,validationOnly=false){
  if(!continuation&&!validationOnly){session=newSession(getConfig());q('mlProbeResults').replaceChildren();}else if(!session)return;
  const s=session,token=++runToken;cancelled=false;started=now();running=false;accum=0;updateRun();const count=bounded('mlCount',1,5000),batch=bounded('mlBatch',1,64),workers=bounded('mlWorkers',1,16);
  s.target=validationOnly?s.rows.length:s.rows.length+count;
- if(!validationOnly)s.validations=[];
+ if(!validationOnly){s.validations=[];s.validationStale=false;}
  lock(true);stat();txt('mlStatus',validationOnly?'검증 준비 중':'학습 준비 중 · 렌더링과 독립 실행');
  try{
    pool=new Pool(workers);
    if(!validationOnly){
      const rand=rngFor(s.seed+s.rows.length*31337),seen=new Set(s.rows.map(r=>vectorKey(r.x)));
      while(!cancelled&&s.rows.length<s.target){
-       const xs=propose(Math.min(batch,s.target-s.rows.length),s.keys,s.base,s.rows,s.net,rand,seen);if(!xs.length)break;
+       const xs=propose(Math.min(batch,s.target-s.rows.length),s.keys,s.base,s.rows,s.net,rand,seen,s.scoring);if(!xs.length)break;
        txt('mlStatus','물리 시뮬레이션 실행 중 · '+s.rows.length+' / '+s.target+' 후보');
-       await Promise.all(xs.map(async x=>{const params=toParams(x,s.keys),result=await pool.run({base:s.base,params,modes:s.modes,seeds:s.seeds,horizon:s.horizon,speedLimit:s.speedLimit,settleHold:s.settleHold,floors:s.trainFloors});if(cancelled||token!==runToken)return;s.rows.push({...result,x,params});s.steps+=result.steps;stat();}));
+       await Promise.all(xs.map(async x=>{const params=toParams(x,s.keys),result=await pool.run({base:s.base,params,modes:s.modes,seeds:s.seeds,horizon:s.horizon,speedLimit:s.speedLimit,settleHold:s.settleHold,floors:s.trainFloors,scoring:s.scoring});if(cancelled||token!==runToken)return;s.rows.push({...result,x,params});s.steps+=result.steps;stat();}));
        if(cancelled||token!==runToken)break;
        if(s.rows.length>=4){txt('mlStatus','MLP 학습 중 · 실측 스코어로 역전파');s.trainingLoss=s.net.train(s.rows,rand,MLP_TRAIN.updates,MLP_TRAIN.batch);stat();await new Promise(resolve=>setTimeout(resolve,0));}
      }
@@ -1249,16 +1385,16 @@ async function train(continuation=false,validationOnly=false){
 }
 async function probe(){
  if(active)return;const s=getConfig(),token=++runToken;cancelled=false;started=now();running=false;accum=0;updateRun();lock(true);q('mlProbeResults').replaceChildren();txt('mlStatus','현재 제어값으로 마찰 민감도 시험 중');
- try{pool=new Pool(bounded('mlWorkers',1,16));const results=(await Promise.all(s.validationFloors.map(floor=>pool.run({base:s.base,params:{},modes:s.modes,seeds:s.seeds,horizon:s.horizon,speedLimit:s.speedLimit,settleHold:s.settleHold,floors:[floor]})))).flatMap(x=>x.results);
- if(cancelled||token!==runToken)return;const a=aggregate(results),el=q('mlProbeResults'),title=document.createElement('div');title.className='note';title.textContent='현재 제어값 비교 · 안정화 '+f(a.successRate*100,0)+'% / 최악 조건 '+f(a.worstFloorRate*100,0)+'% / 점수 '+f(a.score,2)+' · 학습 세션은 변경하지 않음';el.appendChild(title);el.appendChild(resultTable(results));txt('mlStatus','마찰 민감도 시험 완료');
+ try{pool=new Pool(bounded('mlWorkers',1,16));const results=(await Promise.all(s.validationFloors.map(floor=>pool.run({base:s.base,params:{},modes:s.modes,seeds:s.seeds,horizon:s.horizon,speedLimit:s.speedLimit,settleHold:s.settleHold,floors:[floor],scoring:s.scoring})))).flatMap(x=>x.results);
+ if(cancelled||token!==runToken)return;const a=aggregate(results,s.scoring),el=q('mlProbeResults'),title=document.createElement('div');title.className='note';title.textContent='현재 제어값 비교 · 안정화 '+f(a.successRate*100,0)+'% / 최악 조건 '+f(a.worstFloorRate*100,0)+'% / 점수 '+f(a.score,2)+' · 학습 세션은 변경하지 않음';el.appendChild(title);el.appendChild(resultTable(results));txt('mlStatus','마찰 민감도 시험 완료');
  }catch(e){if(!cancelled)txt('mlStatus','실행 오류: '+e.message);}finally{if(token===runToken){pool?.close();pool=null;lock(false);}}
 }
 function download(name,value,type='application/json'){const url=URL.createObjectURL(new Blob([value],{type}));const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);}
-function exportSession(){if(!session)return;const {net,...rest}=session;download('BalaC-MLP-v15-checkpoint.json',JSON.stringify({format:'balac-mlp-v5',session:{...rest,net:net.serialize()}}));}
+function exportSession(){if(!session)return;const {net,...rest}=session;download('BalaC-MLP-v22-checkpoint.json',JSON.stringify({format:'balac-mlp-v6',session:{...rest,net:net.serialize()}}));}
 function validFloorSet(a){return Array.isArray(a)&&a.length>=1&&a.length<=8&&a.every(f=>f&&typeof f.id==='string'&&typeof f.label==='string'&&Number.isFinite(f.muS)&&Number.isFinite(f.muK)&&Number.isFinite(f.crr)&&f.muS>=.03&&f.muS<=1.5&&f.muK>=.03&&f.muK<=f.muS&&f.crr>=0&&f.crr<=.2);}
 // 새/이전 체크포인트 유효성 검사. 물리 평가 이력과 네트워크 상태를 복원한다.
 function validateCheckpoint(doc){
- const s=doc?.session;if(!['balac-mlp-v4','balac-mlp-v5'].includes(doc?.format)||!s||!['pid','joint','dual'].includes(s.mode)||!['both','marble','vinyl','sweep','fixed'].includes(s.floorMode)||!validFloorSet(s.trainFloors)||!validFloorSet(s.validationFloors)||JSON.stringify(s.keys)!==JSON.stringify(keysFor(s.mode))||!Array.isArray(s.rows)||s.rows.length>100000||!Array.isArray(s.validations)||s.validations.length>3||!s.base||!Array.isArray(s.modes)||s.modes.length<1||s.modes.some(m=>!['front','back'].includes(m))||new Set(s.modes).size!==s.modes.length||!Array.isArray(s.seeds)||s.seeds.length<1||s.seeds.length>5||!Array.isArray(s.validationSeeds)||s.validationSeeds.length!==3||![...s.seeds,...s.validationSeeds].every(Number.isInteger)||!Number.isInteger(s.seed)||!Number.isFinite(s.horizon)||s.horizon<8||s.horizon>60||!Number.isFinite(s.speedLimit)||s.speedLimit<.001||s.speedLimit>.5||!Number.isFinite(s.settleHold)||s.settleHold<.2||s.settleHold>Math.min(10,s.horizon-5))throw Error('v12~v15 형상·무게중심 분리 모델 체크포인트만 지원합니다. 이전 모델은 재학습이 필요합니다.');
+ const s=doc?.session;if(!['balac-mlp-v4','balac-mlp-v5','balac-mlp-v6'].includes(doc?.format)||!s||!['pid','joint','dual'].includes(s.mode)||!['both','marble','vinyl','sweep','fixed'].includes(s.floorMode)||!validFloorSet(s.trainFloors)||!validFloorSet(s.validationFloors)||JSON.stringify(s.keys)!==JSON.stringify(keysFor(s.mode))||!Array.isArray(s.rows)||s.rows.length>100000||!Array.isArray(s.validations)||s.validations.length>3||!s.base||!Array.isArray(s.modes)||s.modes.length<1||s.modes.some(m=>!['front','back'].includes(m))||new Set(s.modes).size!==s.modes.length||!Array.isArray(s.seeds)||s.seeds.length<1||s.seeds.length>5||!Array.isArray(s.validationSeeds)||s.validationSeeds.length!==3||![...s.seeds,...s.validationSeeds].every(Number.isInteger)||!Number.isInteger(s.seed)||!Number.isFinite(s.horizon)||s.horizon<8||s.horizon>60||!Number.isFinite(s.speedLimit)||s.speedLimit<.001||s.speedLimit>.5||!Number.isFinite(s.settleHold)||s.settleHold<.2||s.settleHold>Math.min(10,s.horizon-5))throw Error('v12~v15 형상·무게중심 분리 모델 체크포인트만 지원합니다. 이전 모델은 재학습이 필요합니다.');
  const base={...DEFAULTS};
  for(const k of Object.keys(DEFAULTS))if(Object.hasOwn(s.base,k)){const v=s.base[k];if(typeof v!==typeof DEFAULTS[k]||(typeof v==='number'&&!Number.isFinite(v)))throw Error('잘못된 환경값 '+k);base[k]=v;}
  const sanitize=r=>{if(!r||!Array.isArray(r.x)||r.x.length!==s.keys.length||!r.x.every(v=>Number.isFinite(v)&&v>=0&&v<=1)||!Number.isFinite(r.score)||!Number.isFinite(r.successRate)||!Number.isFinite(r.uprightRate)||!Number.isFinite(r.standingRate)||!Number.isFinite(r.worstFloorRate)||!Array.isArray(r.results)||!r.results.length)throw Error('잘못된 후보 데이터');return {...r,params:toParams(r.x,s.keys)};};
@@ -1275,7 +1411,8 @@ function validateCheckpoint(doc){
    net=MLP.restore(s.net);
    if(net.sizes[0]!==s.keys.length)throw Error('입력 차원 불일치');
  }
- return {...s,base,net,rows,validations,trainingLoss,elapsed:Number(s.elapsed)||0,steps:Number(s.steps)||0};
+ const scoring=scoreConfiguration(doc.format==='balac-mlp-v6'?s.scoring??null:LEGACY_SCORING);
+ return {...s,scoring,validationStale:doc.format==='balac-mlp-v6'&&s.validationStale===true,base,net,rows,validations,trainingLoss,elapsed:Number(s.elapsed)||0,steps:Number(s.steps)||0};
 }
 q('mlProbe').onclick=probe;q('mlNew').onclick=()=>train();q('mlContinue').onclick=()=>train(true);q('mlValidate').onclick=()=>train(true,true);
 q('mlStop').onclick=()=>{cancelled=true;pool?.close();txt('mlStatus','중단 · 완료된 후보와 학습 모델은 유지됩니다.');};
@@ -1283,9 +1420,10 @@ q('mlStop').onclick=()=>{cancelled=true;pool?.close();txt('mlStatus','중단 · 
 q('mlApply').onclick=()=>{const b=best();if(!b)return;const direction=q('mlReplay').value,floorId=q('mlReplayFloor').value;const matched=b.results.find(r=>r.floorId===floorId&&r.mode===direction)||b.results.find(r=>r.floorId===floorId)||b.results[0];sim.p={...session.base,...b.params,...floorValues(matched),startMode:direction,seed:matched.seed};q('enable').checked=true;syncFields();resetSim(false);txt('mlStatus',(b.validation?'독립 검증':'학습')+' 최상위 후보 및 선택 바닥 '+matched.floorLabel+' 적용 · 상단 시작 또는 +5ms 실행');showSimulationTop();};
 q('mlExport').onclick=exportSession;
 q('mlImport').onclick=()=>q('mlFile').click();
-q('mlFile').onchange=async e=>{if(active)return;const file=e.target.files[0];if(!file)return;try{if(file.size>100*1024*1024)throw Error('파일 크기 초과');const doc=JSON.parse(await file.text());session=validateCheckpoint(doc);q('mlMode').value=session.mode;q('mlFloor').value=session.floorMode;q('mlMuLow').value=session.muLow;q('mlMuHigh').value=session.muHigh;floorHint();q('mlDirection').value=session.modes.length===2?'both':session.modes[0];q('mlSeeds').value=session.seeds.length;q('mlSeed').value=session.seed;q('mlHorizon').value=session.horizon;q('mlSpeed').value=(session.speedLimit*100).toFixed(1);q('mlHold').value=session.settleHold;txt('mlStatus',doc.format==='balac-mlp-v4'?'이전 체크포인트 변환 완료 · 평가 기록 유지, 새 MLP 재학습 · 이어서 학습 가능':'체크포인트 불러오기 완료 · 이어서 학습 또는 검증 가능');stat();availability();}catch(err){txt('mlStatus','불러오기 실패: '+err.message);}finally{e.target.value='';}};
-q('mlCSV').onclick=()=>{if(!session)return;const headers=['kind','score','settled_success_rate','worst_floor_success_rate','standing_rate','upright_maintained_rate','mean','worst',...session.keys,'floor_label','mu_static','mu_kinetic','rolling_resistance','slip_distance_m','pre_stand_slip_s','total_slip_s','peak_slip_m_s','trial_mode','seed','success','standing','upright_maintained','trial_score','stand_s','settled_s','stable_since_s','final_low_speed_dwell_s','best_low_speed_dwell_s','speed_threshold_m_s','hold_requirement_s','pitch_rms_deg','post_stand_travel_m','travel_m','post_stand_speed_rms_m_s','end_window_speed_rms_m_s','end_window_max_speed_m_s','mechanical_energy_J','yaw_deg','final_speed_m_s','duration_s','reason'];const rows=[...session.rows,...session.validations].flatMap(r=>r.results.map(v=>[r.validation?'validation':'train',r.score,r.successRate,r.worstFloorRate,r.standingRate,r.uprightRate,r.mean,r.worst,...session.keys.map(k=>r.params[k]),v.floorLabel,v.muS,v.muK,v.crr,v.slipDistance,v.preStandSlipTime,v.slipTime,v.peakSlip,v.mode,v.seed,v.success,v.standing,v.uprightSuccess,v.score,v.confirmed,v.settled,v.stableSince,v.dwell,v.peakDwell,v.speedLimit,v.settleHold,v.rms,v.postTravel,v.travel,v.postSpeedRms,v.tailRms,v.tailMax,v.energy,v.maxYaw,v.finalSpeed,v.duration,v.reason]));download('BalaC-MLP-v15-results.csv','\ufeff'+headers.join(',')+'\n'+rows.map(row=>row.map(v=>'"'+String(v??'').replaceAll('"','""')+'"').join(',')).join('\n'),'text/csv;charset=utf-8');};
-q('mlWorkers').value=Math.max(1,Math.min(4,(navigator.hardwareConcurrency||4)-1));availability();stat();floorHint();for(const id of ['mlFloor','mlMuLow','mlMuHigh'])q(id).addEventListener('change',floorHint);q('mlMode').addEventListener('change',architectureHint);window.addEventListener('resize',draw);
+q('mlFile').onchange=async e=>{if(active)return;const file=e.target.files[0];if(!file)return;try{if(file.size>100*1024*1024)throw Error('파일 크기 초과');const doc=JSON.parse(await file.text());session=validateCheckpoint(doc);writeScoring(session.scoring);q('mlMode').value=session.mode;q('mlFloor').value=session.floorMode;q('mlMuLow').value=session.muLow;q('mlMuHigh').value=session.muHigh;floorHint();q('mlDirection').value=session.modes.length===2?'both':session.modes[0];q('mlSeeds').value=session.seeds.length;q('mlSeed').value=session.seed;q('mlHorizon').value=session.horizon;q('mlSpeed').value=(session.speedLimit*100).toFixed(1);q('mlHold').value=session.settleHold;txt('mlStatus',doc.format==='balac-mlp-v4'?'이전 체크포인트 변환 완료 · 평가 기록 유지, 새 MLP 재학습 · 이어서 학습 가능':'체크포인트 불러오기 완료 · 이어서 학습 또는 검증 가능');stat();availability();}catch(err){txt('mlStatus','불러오기 실패: '+err.message);}finally{e.target.value='';}};
+q('mlCSV').onclick=()=>{if(!session)return;const headers=['kind','score','scoring_config','validation_stale','settled_success_rate','worst_floor_success_rate','standing_rate','upright_maintained_rate','mean','worst',...session.keys,'floor_label','mu_static','mu_kinetic','rolling_resistance','slip_distance_m','pre_stand_slip_s','total_slip_s','peak_slip_m_s','trial_mode','seed','success','standing','upright_maintained','trial_score','stand_s','settled_s','stable_since_s','final_low_speed_dwell_s','best_low_speed_dwell_s','speed_threshold_m_s','hold_requirement_s','pitch_rms_deg','post_stand_travel_m','travel_m','post_stand_speed_rms_m_s','end_window_speed_rms_m_s','end_window_max_speed_m_s','mechanical_energy_J','yaw_deg','final_speed_m_s','duration_s','reason'];const rows=[...session.rows,...session.validations].flatMap(r=>r.results.map(v=>[r.validation?'validation':'train',r.score,scoringKey(session.scoring),!!(r.validation&&session.validationStale),r.successRate,r.worstFloorRate,r.standingRate,r.uprightRate,r.mean,r.worst,...session.keys.map(k=>r.params[k]),v.floorLabel,v.muS,v.muK,v.crr,v.slipDistance,v.preStandSlipTime,v.slipTime,v.peakSlip,v.mode,v.seed,v.success,v.standing,v.uprightSuccess,v.score,v.confirmed,v.settled,v.stableSince,v.dwell,v.peakDwell,v.speedLimit,v.settleHold,v.rms,v.postTravel,v.travel,v.postSpeedRms,v.tailRms,v.tailMax,v.energy,v.maxYaw,v.finalSpeed,v.duration,v.reason]));download('BalaC-MLP-v22-results.csv','\ufeff'+headers.join(',')+'\n'+rows.map(row=>row.map(v=>'"'+String(v??'').replaceAll('"','""')+'"').join(',')).join('\n'),'text/csv;charset=utf-8');};
+makeScoreFields();writeScoring(DEFAULT_SCORING);q('mlScoringFields').addEventListener('input',()=>{if(!active)availability();});q('mlScoringFields').addEventListener('change',()=>{if(!active)availability();});q('mlScoreDefaults').onclick=()=>{writeScoring(DEFAULT_SCORING);availability();};q('mlScoreApply').onclick=applyScoring;
+ q('mlWorkers').value=Math.max(1,Math.min(4,(navigator.hardwareConcurrency||4)-1));availability();stat();floorHint();for(const id of ['mlFloor','mlMuLow','mlMuHigh'])q(id).addEventListener('change',floorHint);q('mlMode').addEventListener('change',architectureHint);window.addEventListener('resize',draw);
 // Explicit headless step interface for developers and automated external tests.
 window.BalaStepSession=BalaStepSession;window.refreshFloorHint=()=>{if(!active)floorHint();};window.redrawTrainingChart=draw;
 })();
