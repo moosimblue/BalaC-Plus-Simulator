@@ -1,6 +1,6 @@
 # BalaC-Plus Simulator
 
-M5Stack BalaC-Plus의 자력 기립 및 2륜 밸런싱 제어를 실험하는 단일 HTML/JavaScript 시뮬레이터입니다. 최신 버전은 **v28**입니다. MPU·PID 200Hz, 물리 1kHz, 기립 및 주행 제어, 3D·대시보드/신경망 학습 탭을 지원합니다. v23~v24에서 경사·단차·요철·홈 및 다양한 크기·방향의 공간 복합 지형과 접촉 물리를 추가했고, v25에서 장식물을 제거하고 카메라 추적을 적용했습니다. v26은 정지 토크 범위와 학습 후보 기본 수를 확대했으며, v27~v28은 바퀴 반지름과 전체 질량의 가변 범위를 확대했습니다. 기존 PID 각도 중단, 최대 목표 속도 및 피치 제한은 사용하지 않습니다.
+M5Stack BalaC-Plus의 자력 기립 및 2륜 밸런싱 제어를 실험하는 단일 HTML/JavaScript 시뮬레이터입니다. 최신 버전은 **v29**입니다. MPU·PID 200Hz, 물리 1kHz, 기립 및 주행 제어, 3D·대시보드/신경망 학습 탭을 지원합니다. v23~v24에서 경사·단차·요철·홈 및 다양한 크기·방향의 공간 복합 지형과 접촉 물리를 추가했고, v25에서 장식물을 제거하고 카메라 추적을 적용했습니다. v26은 정지 토크 범위와 학습 후보 기본 수를 확대했으며, v27~v28은 바퀴 반지름과 전체 질량의 가변 범위를 확대했고, v29는 설정별 설명·검색·기본값 변경 표시와 좁은 화면용 하단 조작바를 추가했습니다. 기존 PID 각도 중단, 최대 목표 속도 및 피치 제한은 사용하지 않습니다.
 
 - [최신 시뮬레이터 실행](https://balac-plus-simulator-v16.leebd518.chatgpt.site)
 - [변경 이력](CHANGELOG.md)
@@ -65,6 +65,7 @@ cd BalaC-Plus-Simulator
 | 04 신경망 | `balaLearnCore` | 정규화·역정규화, `MLP` 순전파/역전파/Adam, `propose`(후보 추천) |
 | 05 시뮬레이션 UI | `balaSimUI` | 입력 폼, 실시간·스텝 실행, CSV 로그, three.js/2D 시각화 |
 | 06 학습 실행 UI | `balaTrainingUI` | Worker 풀, 학습 세션, 그래프, 독립 검증, 후보 적용, 체크포인트 |
+| 07 설정 도움말 | `balaHelpUI` | 설정별 설명(`HELP`), 기본값 변경 표시·복원, 설정 검색, 초기화 알림. Worker에는 포함되지 않음 |
 
 ```text
 balaConfig
@@ -236,8 +237,8 @@ s.setMotionInput(0, 0, true);   // 정지
 
 ## 7. 버전 및 한계
 
-- `index.html`: 최신 v28 실행 파일
-- `versions/`: 보관된 v4~v28 소스
+- `index.html`: 최신 v29 실행 파일
+- `versions/`: 보관된 v4~v29 소스
 - `CHANGELOG.md`: 주요 변경 이력
 - [M5Stack BalaC-Plus 제품 문서](https://docs.m5stack.com/en/app/BalaC-Plus)
 - 마찰, 질량 분포, 1,000RPM 및 가상 지지대 길이 등은 조정 가능한 실험 가정값입니다. 실물에서의 기립 성공을 보장하지 않으며 모터·무게중심·타이어 접지 등을 측정해 보정해야 합니다.
